@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>GreenGrid Solar Portal</title>
+<style>
+body{font-family:Arial;margin:30px;background:#f4f8f4}
+.card{display:inline-block;background:#fff;padding:15px 25px;margin:5px;border-radius:8px}
+table{border-collapse:collapse;width:100%;background:#fff;margin-top:20px}
+th,td{border:1px solid #ccc;padding:10px;text-align:left}
+th{background:#1b6b3a;color:#fff}
+.Operational{color:green}.Warning{color:orange}.Offline{color:red}
+</style>
+</head>
+<body>
+<h1>GreenGrid Solar Farm Operations Portal</h1>
+<p>Version: <b>{{ version }}</b> | Application health: <b>{{ "Healthy" if healthy else "Unhealthy" }}</b></p>
+<div class="card">Total facilities: <b>{{ summary.total_facilities }}</b></div>
+<div class="card">Total generation: <b>{{ summary.total_generation }} kW</b></div>
+<div class="card">Facilities offline: <b>{{ summary.offline }}</b></div>
+<table>
+<tr><th>Solar facility</th><th>Generation</th><th>Target</th><th>Status</th></tr>
+{% for f in facilities %}
+<tr><td>{{ f.name }}</td><td>{{ f.generation }} kW</td><td>{{ f.target }} kW</td><td class="{{ f.status }}">{{ f.status }}</td></tr>
+{% endfor %}
+</table>
+</body>
+</html>
